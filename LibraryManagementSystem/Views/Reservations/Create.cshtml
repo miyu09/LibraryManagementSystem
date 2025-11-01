@@ -1,0 +1,79 @@
+﻿@model LibraryManagementSystem.Models.Reservation
+@{
+    ViewData["Title"] = "สถานะการยืมและคิวจอง";
+    var currentBorrower = ViewBag.CurrentBorrower as Loan;
+    var queue = ViewBag.ReservationQueue as List<Reservation>;
+}
+
+<h1>@ViewBag.BookTitle</h1>
+<h4 class="text-secondary">@ViewData["Title"]</h4>
+<hr />
+
+<h5>ผู้ยืมปัจจุบัน (คิวที่ 1)</h5>
+@if (currentBorrower != null)
+{
+    <p class="text-primary fw-bold">@currentBorrower.Member.FirstName</p>
+}
+else
+{
+    <p class="text-success">หนังสือเล่มนี้พร้อมให้ยืม</p>
+}
+
+<hr />
+
+<h5>คิวรอถัดไป (@queue.Count คิว)</h5>
+@if (queue.Any())
+{
+    <table class="table table-sm table-bordered" style="max-width: 500px;">
+        <thead>
+            <tr class="table-info">
+                <th>ลำดับคิว</th>
+                <th>ชื่อผู้จอง</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int i = 2;
+            }
+     @foreach (var item in queue)
+            {
+                <tr>
+                    <td>@(i++)</td>
+                    <td>@item.Member.FirstName</td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@item.ReservationId" method="post">
+                            <button type="submit" class="btn btn-danger btn-sm">ลบคิว</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>ยังไม่มีคิวจองสำหรับหนังสือเล่มนี้</p>
+}
+
+<hr />
+
+<h5>จองคิว</h5>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <input type="hidden" asp-for="BookId" />
+            <div class="form-group">
+                <label class="control-label">เลือกสมาชิกผู้จอง</label>
+                <select asp-for="MemberId" class="form-control" asp-items="ViewBag.MemberList">
+                    <option value="">-- กรุณาเลือก --</option>
+                </select>
+                <span asp-validation-for="MemberId" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="ยืนยันการจอง" class="btn btn-primary" />
+                <a asp-controller="Books" asp-action="Index" class="btn btn-secondary">กลับไปหน้ารายการ</a>
+            </div>
+        </form>
+    </div>
+</div>

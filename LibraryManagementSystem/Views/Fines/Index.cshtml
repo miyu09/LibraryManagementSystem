@@ -1,0 +1,45 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Fine>
+
+@{
+    ViewData["Title"] = "รายการค่าปรับ (ยังไม่ชำระ)";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                สมาชิกผู้ยืม
+            </th>
+            <th>
+                หนังสือ
+            </th>
+            <th>
+                จำนวนเงิน (บาท)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Loan.Member.FirstName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Loan.Book.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FineAmount)
+                </td>
+                <td>
+                    <form asp-action="MarkAsPaid" asp-route-id="@item.FineId" method="post">
+                        <button type="submit" class="btn btn-primary btn-sm">จ่ายแล้ว</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,54 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Member>
+
+@{
+    ViewData["Title"] = "จัดการสมาชิก";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">เพิ่มสมาชิกใหม่</a>
+</p>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                ชื่อ
+            </th>
+            <th>
+                นามสกุล
+            </th>
+            <th>
+                อีเมล
+            </th>
+            <th>
+                วันที่สมัคร
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FirstName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LastName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RegistrationDate)
+                </td>
+                <td>
+                    <a asp-action="History" asp-route-id="@item.MemberId" class="btn btn-info btn-sm">ดูประวัติ</a> |
+                    <a asp-action="Edit" asp-route-id="@item.MemberId">แก้ไข</a> |
+                    <a asp-action="Delete" asp-route-id="@item.MemberId">ลบ</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

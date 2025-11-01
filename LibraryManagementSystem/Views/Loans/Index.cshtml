@@ -1,0 +1,59 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Loan>
+
+@{
+    ViewData["Title"] = "รายการหนังสือที่ถูกยืม (ยังไม่คืน)";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                ชื่อหนังสือ
+            </th>
+            <th>
+                สมาชิกผู้ยืม
+            </th>
+            <th>
+                วันที่ยืม
+            </th>
+            <th>
+                วันที่ครบกำหนดคืน
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            // ตรวจสอบว่าเกินกำหนดคืนหรือไม่
+            var isOverdue = DateOnly.FromDateTime(DateTime.Today) > item.DueDate;
+
+            // ถ้าเกินกำหนด ให้แสดงแถบเป็นสีแดง
+            <tr class="@(isOverdue ? "table-danger" : "")">
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Book.Title)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Member.FirstName)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.LoanDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DueDate)
+                </td>
+                <td>
+                    <form asp-action="ReturnBook" asp-route-id="@item.LoanId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-success btn-sm">รับคืน</button>
+                    </form>
+                    | <a asp-action="Edit" asp-route-id="@item.LoanId">แก้ไขกำหนดคืน</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

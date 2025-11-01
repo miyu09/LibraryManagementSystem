@@ -1,0 +1,35 @@
+﻿@model LibraryManagementSystem.Models.Loan
+
+@{
+    ViewData["Title"] = "แก้ไขกำหนดการคืน";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="LoanId" />
+
+            <div class="form-group">
+                <label asp-for="DueDate" class="control-label">วันครบกำหนดคืน</label>
+                <input asp-for="DueDate" class="form-control" />
+                <span asp-validation-for="DueDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="บันทึก" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">กลับไปหน้ารายการ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
